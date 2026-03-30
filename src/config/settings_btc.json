@@ -1,0 +1,126 @@
+{
+  "symbol": "BTCUSDm",
+  "timeframe": "M15",
+
+  "grid": {
+    "enabled": true,
+    "type": "dynamic",
+    "upperBound": 0,
+    "lowerBound": 0,
+    "autoRange": true,
+    "autoRangePeriod": 20,
+    "autoRangeMultiplier": 1.5,
+    "gridLevels": 6,
+    "spacing": 200.0,
+    "lotSize": 0.03,
+    "lotMultiplier": 1.0,
+    "direction": "both",
+    "takeProfit": 400.0,
+    "stopLoss": 300.0,
+    "trailingStop": false,
+    "trailingStopDistance": 100.0
+  },
+
+  "ea": {
+    "enabled": true,
+    "trendFilter": true,
+    "trendMaPeriod": 50,
+    "trendMaType": "EMA",
+    "momentumFilter": true,
+    "rsiPeriod": 14,
+    "rsiOverbought": 60,
+    "rsiOversold": 40,
+    "macdFastPeriod": 12,
+    "macdSlowPeriod": 26,
+    "macdSignalPeriod": 9,
+    "bbPeriod": 20,
+    "bbStdDev": 2,
+    "atrPeriod": 14,
+    "atrMultiplier": 2.0,
+    "dynamicSpacing": true,
+    "volatilityFilter": true,
+    "volatilityMinAtr": 50.0,
+    "volatilityMaxAtr": 2000.0,
+    "sidewaySensitivity": 0.3
+  },
+
+  "smc": {
+    "enabled": false,
+    "swingLookback": 5,
+    "h1AggregationBars": 4,
+    "minImpulseMultiplier": 2.5,
+    "requireIDMSweep": false,
+    "requireChochConfirm": false,
+    "eqHLTolerance": 50.0,
+    "majorSwingLookback": 50
+  },
+
+  "zones": {
+    "enabled": true,
+    "maxZoneAgeBars": 100,
+    "minImpulseSize": 100.0,
+    "useOrderBlock": true,
+    "useFVG": true,
+    "fvgMinGap": 20.0,
+    "zoneBufferPips": 50.0,
+    "zone4Run": {
+      "enabled": true,
+      "fib50": 0.5,
+      "fib618": 0.618,
+      "requireFVGInZone": true
+    }
+  },
+
+  "premiumDiscount": {
+    "enabled": true,
+    "fibBuyMax": 0.5,
+    "fibSellMin": 0.5
+  },
+
+  "risk": {
+    "maxOpenPositions": 6,
+    "maxDrawdownPercent": 25,
+    "maxDailyLossPercent": 5,
+    "riskPerTradePercent": 1,
+    "dynamicLotSizing": true,
+    "minRR": 1.5,
+    "useEquityStop": true,
+    "equityStopPercent": 30,
+    "maxSpread": 500,
+    "useStructureSL": false,
+    "structureSLMultiplier": 1.5,
+    "useTimeStop": true,
+    "timeStopHours": 48,
+    "pauseOnNews": false,
+    "tradingHoursStart": "00:00",
+    "tradingHoursEnd": "23:59",
+    "tradingDays": [1, 2, 3, 4, 5, 6, 0]
+  },
+
+  "basket": {
+    "enabled": true,
+    "tpDollar": 20,
+    "tpPercent": 1,
+    "usePercent": true
+  },
+
+  "backtest": {
+    "startDate": "2025-03-01",
+    "endDate": "2026-03-31",
+    "initialBalance": 1000,
+    "spread": 100,
+    "commission": 0,
+    "slippage": 5,
+    "dataSource": "csv",
+    "csvPath": "data/backtest/BTCUSDm_M15_202503010000_202603291515.csv"
+  },
+
+  "notifications": {
+    "enabled": true,
+    "telegram": {
+      "enabled": true,
+      "botToken": "",
+      "chatId": ""
+    }
+  }
+}

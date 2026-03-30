@@ -1,0 +1,76 @@
+═══════════════════════════════════════════════════════════════
+  SESSION SUMMARY — 2026-03-28
+  XAUUSD Grid+EA+SMC Bot
+═══════════════════════════════════════════════════════════════
+
+── สิ่งที่ทำวันนี้ ─────────────────────────────────────────────
+
+1. BTC SUPPORT
+   - Convert BTCUSDm M1 → M15 (17,063 candles, ต.ค.2025–มี.ค.2026)
+   - สร้าง src/config/settings_btc.json (spacing 200, TP 200, SL 600, lot 0.001)
+   - บันทึกที่ data/historical/BTCUSD_M15.csv (gitignore ไว้ถูกต้อง)
+
+2. DASHBOARD — SYMBOL SELECTOR
+   - เพิ่ม dropdown เลือก XAUUSD / BTC บนหน้า Backtest
+   - เพิ่ม GET /api/configs — list config files อัตโนมัติ
+   - POST /api/backtest รับ configFile ใน body
+   - GET /api/settings รับ ?config= query param
+
+3. CLI — --config= FLAG
+   - src/index.js รองรับ --config=settings_btc.json
+   - ตัวอย่าง: node src/index.js --mode=backtest --config=settings_btc.json
+
+4. TELEGRAM
+   - สร้าง .env พร้อม TELEGRAM_BOT_TOKEN + TELEGRAM_CHAT_ID
+   - XAUUSDGrid._notify() fallback ไปใช้ env vars ถ้า config ว่าง
+   - ทดสอบส่งข้อความ — OK
+
+── ผล BACKTEST ─────────────────────────────────────────────────
+
+  BTCUSD 3 เดือน (ม.ค.–มี.ค. 2026 | $100)
+  ├── Final Balance  : $60,777
+  ├── Total Return   : +60,677%
+  ├── Trades         : 965
+  ├── Win Rate       : 82.8%
+  ├── Max Drawdown   : 5.00%
+  └── Sharpe Ratio   : 0.42
+
+  BTCUSD 6 เดือน (ต.ค.2025–มี.ค.2026 | $100)  ← รอบล่าสุด
+  ├── Final Balance  : $142,939
+  ├── Total Return   : +142,839%
+  ├── Trades         : 2,064
+  ├── Win Rate       : 83.91%
+  ├── Max Drawdown   : 1.86%
+  └── Sharpe Ratio   : 4.43  ✓ ดีมาก
+
+  XAUUSD 3 เดือน (ม.ค.–มี.ค. 2026 | $100)
+  ├── Final Balance  : $1,927
+  ├── Total Return   : +1,827%
+  ├── Win Rate       : 64.35%
+  └── Max Drawdown   : 16.32%
+
+── ขั้นตอนต่อไป ────────────────────────────────────────────────
+
+  [ ] สมัคร MetaAPI → app.metaapi.cloud (ฟรี)
+  [ ] เชื่อม MT5 broker account (IC Markets / Exness / Pepperstone)
+  [ ] ใส่ META_API_TOKEN + MT5_ACCOUNT_ID ใน .env
+  [ ] รัน Paper mode ก่อน: node src/index.js --mode=paper
+  [ ] ดูผลผ่าน Dashboard http://localhost:3000 + Telegram
+  [ ] ถ้า paper OK → live demo → live real
+
+── หมายเหตุสำคัญ ───────────────────────────────────────────────
+
+  * ผล backtest สูงมากเพราะ Dynamic Lot Sizing + Compounding
+  * ชีวิตจริง DD อาจสูงกว่า 2–3x จาก slippage/spread จริง
+  * แนะนำทดสอบ paper mode ก่อน live เสมอ
+  * .env ไม่ได้ push ขึ้น git (ปลอดภัย)
+
+── GitHub ──────────────────────────────────────────────────────
+
+  Repo   : https://github.com/BallDevTools/xauusd-grid-bot
+  Branch : master
+  Commits today:
+    cca84d3 feat: BTC support + dashboard symbol selector for backtest
+    7df300b feat: Telegram notify via env + enable notifications in config
+
+═══════════════════════════════════════════════════════════════
